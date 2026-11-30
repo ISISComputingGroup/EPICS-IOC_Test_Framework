@@ -116,7 +116,12 @@ def make_device_launchers_from_module(test_module, mode):
         if "emulator" in ioc and mode != TestModes.RECSIM:
             emulator_launcher_class = ioc.get("emulator_launcher_class", LewisLauncher)
             emulator_launcher = emulator_launcher_class(
-                test_module.__name__, ioc["emulator"], emulator_path, var_dir, emmulator_port, ioc
+                test_module.__name__,
+                ioc["emulator"],
+                emulator_path,
+                var_dir,
+                emmulator_port,
+                ioc,
             )
         elif "emulator" in ioc:
             emulator_launcher = NullEmulatorLauncher(
@@ -132,7 +137,8 @@ def make_device_launchers_from_module(test_module, mode):
                         test_emulator.launcher_address,
                         test_emulator.emulator,
                         os.path.join(
-                            var_dir, f"{test_emulator.emulator}_{test_emulator.launcher_address}"
+                            var_dir,
+                            f"{test_emulator.emulator}_{test_emulator.launcher_address}",
                         ),
                         test_emulator.emulator_port,
                         ioc,
@@ -381,7 +387,10 @@ if __name__ == "__main__":
         description="Test an IOC under emulation by running tests against it"
     )
     parser.add_argument(
-        "-l", "--list-devices", help="List available devices for testing.", action="store_true"
+        "-l",
+        "--list-devices",
+        help="List available devices for testing.",
+        action="store_true",
     )
     parser.add_argument(
         "-rc",
@@ -464,7 +473,8 @@ if __name__ == "__main__":
         "--pv-access",
         action="store_true",
         help="""Run tests using PV Access instead of Channel Access. (Note: tests can locally
-        override this).""",
+        override this). This can also be done with
+        the `EPICS_IOC_TEST_FRAMEWORK_PROTOCOL` environment variable when set to `PVA`""",
     )
 
     arguments = parser.parse_args()
@@ -513,7 +523,9 @@ if __name__ == "__main__":
     failfast = arguments.failfast
     report_coverage = arguments.report_coverage
     ask_before_running_tests = arguments.ask_before_running
-    global_settings.DEFAULT_USE_PVA = arguments.pv_access
+    protocol = os.environ.get("EPICS_IOC_TEST_FRAMEWORK_PROTOCOL", "CA")
+    if arguments.pva or protocol.upper() == "PVA":
+        global_settings.DEFAULT_USE_PVA = True
     tests_mode = None
     if arguments.tests_mode == "RECSIM":
         tests_mode = TestModes.RECSIM
@@ -529,7 +541,9 @@ if __name__ == "__main__":
     # we start it before cleanup_subprocs_on_process_exit() so it will
     # remain running as it takes a while to start and is safe to leave running
     subprocess.run(
-        [os.path.join(EPICS_TOP, "tools", "master", "start_cygserver.bat")], shell=True, check=False
+        [os.path.join(EPICS_TOP, "tools", "master", "start_cygserver.bat")],
+        shell=True,
+        check=False,
     )
 
     # make sure we close any subprocesses we create when we exit
