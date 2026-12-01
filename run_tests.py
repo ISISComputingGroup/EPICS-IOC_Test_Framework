@@ -524,7 +524,7 @@ if __name__ == "__main__":
     report_coverage = arguments.report_coverage
     ask_before_running_tests = arguments.ask_before_running
     protocol = os.environ.get("EPICS_IOC_TEST_FRAMEWORK_PROTOCOL", "CA")
-    if arguments.pva or protocol.upper() == "PVA":
+    if arguments.pv_access or protocol.upper() == "PVA":
         global_settings.DEFAULT_USE_PVA = True
     tests_mode = None
     if arguments.tests_mode == "RECSIM":
