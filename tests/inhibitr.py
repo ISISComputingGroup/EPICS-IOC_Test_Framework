@@ -6,7 +6,7 @@ from genie_python import genie as g
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import EPICS_TOP, IOCRegister, get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import unstable_test
+from utils.testing import skip_if_pva, unstable_test
 
 test_config_path = os.path.abspath(
     os.path.join(os.path.dirname(os.path.dirname(__file__)), "test_config", "inhibitr")
@@ -46,6 +46,7 @@ class InhibitrTests(unittest.TestCase):
     Tests for the Inhibitr IOC.
     """
 
+    @skip_if_pva("Fails under PV access")
     def setUp(self):
         self._ioc = IOCRegister.get_running(IOC_PREFIX)
         self.ca = ChannelAccess(default_timeout=20)

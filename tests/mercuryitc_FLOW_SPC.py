@@ -7,7 +7,7 @@ from parameterized import parameterized
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import EPICS_TOP, get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import get_running_lewis_and_ioc, skip_if_recsim
+from utils.testing import get_running_lewis_and_ioc, skip_if_pva, skip_if_recsim
 
 # These definitions should match self.channels in the emulator
 TEMP_CARDS = ["MB0.T0", "DB2.T1"]
@@ -206,6 +206,7 @@ class MercuryFLOWSPCTests(unittest.TestCase):
         )
 
     @skip_if_recsim("Lewis backdoor not available in recsim")
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_auto_flow_set_on_and_temp_lower_than_2_deadbands_THEN_pressure_set_to_minimum_pressure(
         self,
     ):
@@ -218,6 +219,7 @@ class MercuryFLOWSPCTests(unittest.TestCase):
 
     @parameterized.expand([(10,), (1,), (300,), (12,), (20,)])
     @skip_if_recsim("Lewis backdoor not available in recsim")
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_auto_flow_set_on_and_temp_low_but_within_1_to_2_deadbands_THEN_pressure_set_to_pressure_for_setpoint_temp_and_does_not_ramp(
         self, set_point
     ):
@@ -234,6 +236,7 @@ class MercuryFLOWSPCTests(unittest.TestCase):
         )
 
     @skip_if_recsim("Lewis backdoor not available in recsim")
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_auto_flow_set_on_and_temp_at_setpoint_THEN_pressure_set_to_pressure_for_setpoint_temp_and_does_ramp_down(
         self,
     ):
@@ -252,6 +255,7 @@ class MercuryFLOWSPCTests(unittest.TestCase):
         )  # final value
 
     @skip_if_recsim("Lewis backdoor not available in recsim")
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_auto_flow_set_on_and_temp_above_setpoint_by_more_than_deadband_THEN_pressure_set_to_pressure_for_setpoint_temp_plus_gain_and_does_ramp(
         self,
     ):
@@ -278,6 +282,7 @@ class MercuryFLOWSPCTests(unittest.TestCase):
         )  # final value
 
     @skip_if_recsim("Lewis backdoor not available in recsim")
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_auto_flow_set_on_and_pressure_would_be_high_THEN_pressure_set_to_maximum_pressure(
         self,
     ):

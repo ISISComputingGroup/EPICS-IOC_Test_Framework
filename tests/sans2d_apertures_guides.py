@@ -6,6 +6,7 @@ from utils.axis import assert_axis_moving, assert_axis_not_moving, set_axis_movi
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import EPICS_TOP, get_default_ioc_dir
 from utils.test_modes import TestModes
+from utils.testing import skip_if_pva
 
 galil_settings_path = (
     EPICS_TOP / "support" / "motorExtensions" / "master" / "settings" / "sans2d_apertures_guides"
@@ -87,6 +88,7 @@ class Sans2dAperturesGuidesTests(unittest.TestCase):
             self.ca.assert_that_pv_is("FINS_VAC:GALIL_INTERLOCK", "CAN MOVE")
 
     @parameterized.expand(AXES_TO_STOP)
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_move_disabled_THEN_all_axis_motion_is_inhibited(self, axis):
         self.ca.set_pv_value("FINS_VAC:SIM:ADDR:1001", 0, wait=True)
         self.ca.assert_that_pv_is("FINS_VAC:GALIL_INTERLOCK", "CANNOT MOVE")

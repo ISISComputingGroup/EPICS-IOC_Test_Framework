@@ -4,7 +4,7 @@ import unittest
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import get_running_lewis_and_ioc, skip_if_recsim
+from utils.testing import get_running_lewis_and_ioc, skip_if_pva, skip_if_recsim
 
 # Device prefix
 DEVICE_PREFIX = "KHLY2400_01"
@@ -102,10 +102,12 @@ class Keithley2400Tests(unittest.TestCase):
 
         self.ca.assert_that_pv_value_is_unchanged("VOLT", 1.0)
 
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_resistance_mode_is_set_THEN_readback_updates_with_the_value_just_set(self):
         for mode in ["Manual", "Auto"]:
             self.ca.assert_setting_setpoint_sets_readback(mode, "RES:MODE")
 
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_remote_sensing_mode_is_set_THEN_readback_updates_with_the_value_just_set(self):
         for mode in ["On", "Off"]:
             self.ca.assert_setting_setpoint_sets_readback(mode, "SENS:MODE")

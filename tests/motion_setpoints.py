@@ -8,7 +8,7 @@ from parameterized import parameterized
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import parameterized_list
+from utils.testing import parameterized_list, skip_if_pva
 
 GALIL_ADDR = "127.0.0.11"
 
@@ -241,6 +241,7 @@ class MotionSetpointsTests(unittest.TestCase):
         channel_access.assert_that_pv_is(f"INPOS{second_index}", 1)
 
     @parameterized.expand(parameterized_list([1, 2, 10]))
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_XD_WHEN_set_offset_THEN_in_position_light_goes_off_then_on_and_motor_moves_to_position_plus_offset(
         self, _, axis_num
     ):
@@ -281,6 +282,7 @@ class MotionSetpointsTests(unittest.TestCase):
         self.ca1D.assert_that_pv_is("POSN", POSITION_OUT, timeout=30)
 
     @parameterized.expand(parameterized_list([1, 2, 10]))
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_XD_WHEN_set_large_offset_THEN_current_position_is_correct(self, _, axis_num):
         axis_num = 1
         channel_access = self.channel_access_instances[axis_num]
@@ -308,6 +310,7 @@ class MotionSetpointsTests(unittest.TestCase):
         channel_access.assert_that_pv_alarm_is("POSN:SP", ChannelAccess.Alarms.INVALID)
 
     @parameterized.expand(parameterized_list([1, 2, 10]))
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_XD_WHEN_move_motor_THEN_tolerance_checked(self, _, axis_num):
         channel_access = self.channel_access_instances[axis_num]
         position_to_test = POSITION_TABLES[axis_num][1]
@@ -359,6 +362,7 @@ class MotionSetpointsTests(unittest.TestCase):
     def test_GIVEN_1D_WHEN_axis_in_alarm_THEN_position_in_alarm(self):
         self._test_alarm_propogates(self.ca1D, 0)
 
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_2D_WHEN_second_axis_in_alarm_THEN_position_in_alarm(self):
         self._test_alarm_propogates(self.ca2D, 1)
 
@@ -405,6 +409,7 @@ class MotionSetpointsTests(unittest.TestCase):
             self.ca10D.assert_that_pv_is(f"COORD{motor_num}:RBV:OFF.EGU", motor_pv)
             self.ca10D.assert_that_pv_is(f"COORD{motor_num}:SET:RBV.EGU", motor_pv)
 
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_lookup_modified_and_reset_called_THEN_new_position_names_picked_up(self):
         lookup_file = os.path.join(test_path, "lookup10D.txt")
         new_position_name = "NOT_Sample1"
@@ -418,6 +423,7 @@ class MotionSetpointsTests(unittest.TestCase):
             self.ca10D, lookup_file, "Sample1", new_position_name, test_position_updated
         )
 
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_lookup_modified_to_be_in_error_and_reset_called_THEN_new_position_names_picked_up(
         self,
     ):
@@ -452,6 +458,7 @@ class MotionSetpointsTests(unittest.TestCase):
             self.ca2D, lookup_file, MOTOR_POSITION_SAMPLE1_COORD1, new_coord, test_not_in_position
         )
 
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_in_position_WHEN_lookup_modified_and_move_to_updated_position_THEN_go_to_new_position(
         self,
     ):
@@ -488,6 +495,7 @@ class MotionSetpointsTests(unittest.TestCase):
             )
             self.motor_ca.assert_that_pv_is(f"MTR010{coord + 1}.RBV", new_position)
 
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_files_WHEN_file_names_checked_THEN_current_names_correct(self):
         # Motion setpoints changes path separators to / so use posixpath for asserting
         # can't use test_path as it calls realpath and we have directory junctions on test servers

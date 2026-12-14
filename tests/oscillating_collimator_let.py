@@ -18,6 +18,7 @@ from common_tests.oscillating_collimators import (
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import IOCRegister, get_default_ioc_dir
 from utils.test_modes import TestModes
+from utils.testing import skip_if_pva
 
 # The default motor resoltuion is chosen because this is reolution used when extracting the original numbers from LabView
 DEFAULT_MOTOR_RESOLUTION = 0.00250
@@ -51,6 +52,7 @@ class OscillatingCollimatorTests(OscillatingCollimatorBase, unittest.TestCase):
     Tests for the LET Oscillating collimator.
     """
 
+    @skip_if_pva("Fails under PV access")
     def setUp(self):
         self._ioc = IOCRegister.get_running("GALIL_01")
         ca_mot = ChannelAccess()

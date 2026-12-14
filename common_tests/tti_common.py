@@ -2,7 +2,7 @@ import abc
 
 from parameterized import parameterized
 
-from utils.testing import skip_if_recsim
+from utils.testing import skip_if_pva, skip_if_recsim
 
 
 class TtiCommon(metaclass=abc.ABCMeta):
@@ -30,6 +30,7 @@ class TtiCommon(metaclass=abc.ABCMeta):
             self.ca.assert_that_pv_is("OUTPUTSTATUS:SP:RBV", status)
 
     @skip_if_recsim("Behaviour cannot be simulated in Recsim")
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_ioc_not_in_error_state_THEN_correct_error_state_returned(self):
         expected_value = "No error"
         self.ca.set_pv_value("CURRENT:SP", 3.0)

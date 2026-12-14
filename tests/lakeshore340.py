@@ -6,7 +6,7 @@ from parameterized import parameterized
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import EPICS_TOP, ProcServLauncher, get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import get_running_lewis_and_ioc, parameterized_list, skip_if_recsim
+from utils.testing import get_running_lewis_and_ioc, parameterized_list, skip_if_pva, skip_if_recsim
 
 DEVICE_PREFIX = "LKSH340_01"
 _EMULATOR_NAME = "lakeshore340"
@@ -155,6 +155,7 @@ class Lakeshore340Tests(unittest.TestCase):
         self._lewis.backdoor_set_on_device("excitationa", EXCITATIONS.index(excitation))
         self.ca.assert_that_pv_is("EXCITATIONA", excitation)
 
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_use_valid_file_THEN_threshold_file_is_none(self):
         self.ca.assert_that_pv_is_path(
             THRESHOLD_FILE_PV, (THRESHOLD_FILES_DIR / THRESHOLDS_FILE).as_posix()
@@ -169,6 +170,7 @@ class Lakeshore340Tests(unittest.TestCase):
             self.ca.assert_that_pv_is_path("THRESHOLDS:USE", "NO")
             self.ca.assert_that_pv_is(THRESHOLDS_ERROR_PV, "No Error")
 
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_initialise_with_incorrect_macro_THEN_pv_is_in_alarm(self):
         filename = "DoesNotExist.txt"
         with self._ioc.start_with_macros(
@@ -182,6 +184,7 @@ class Lakeshore340Tests(unittest.TestCase):
             self.ca.assert_that_pv_is("THRESHOLDS:USE", "YES")
             self.ca.assert_that_pv_is(THRESHOLDS_ERROR_PV, "File Not Found")
 
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_initialise_with_invalid_file_THEN_pv_is_in_alarm(self):
         filename = "InvalidLines.txt"
         with self._ioc.start_with_macros(

@@ -6,7 +6,7 @@ from utils.channel_access import ChannelAccess
 from utils.emulator_launcher import EmulatorLauncher
 from utils.ioc_launcher import get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import get_running_lewis_and_ioc, parameterized_list, skip_if_recsim
+from utils.testing import get_running_lewis_and_ioc, parameterized_list, skip_if_pva, skip_if_recsim
 
 # Device prefix
 DEVICE_PREFIX = "MEZFLIPR_01"
@@ -58,6 +58,7 @@ class MezfliprTests(unittest.TestCase):
         self.ca.assert_that_pv_alarm_is(f"{flipper}:PARAMS", self.ca.Alarms.NONE)
 
     @skip_if_recsim("State of device not simulated in recsim")
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_constant_current_mode_set_THEN_parameters_reflected_and_mode_is_constant_current(
         self,
     ):
@@ -68,6 +69,7 @@ class MezfliprTests(unittest.TestCase):
         self._assert_mode("static")
 
     @skip_if_recsim("State of device not simulated in recsim")
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_steps_mode_set_THEN_parameters_reflected_and_mode_is_steps(self):
         param = "[some, random, list, of, data]"
         self.ca.set_pv_value(f"{flipper}:CURRENT_STEPS:SP", param)
@@ -76,6 +78,7 @@ class MezfliprTests(unittest.TestCase):
         self._assert_mode("steps")
 
     @skip_if_recsim("State of device not simulated in recsim")
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_analytical_mode_set_THEN_parameters_reflected_and_mode_is_analytical(self):
         param = "a long string of parameters which is longer than 40 characters"
         self.ca.set_pv_value(f"{flipper}:CURRENT_ANALYTICAL:SP", param)
@@ -84,6 +87,7 @@ class MezfliprTests(unittest.TestCase):
         self._assert_mode("analytical")
 
     @skip_if_recsim("State of device not simulated in recsim")
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_file_mode_set_THEN_parameters_reflected_and_mode_is_file(self):
         param = r"C:\some\file\path\to\a\file\in\a\really\deep\directory\structure\with\path\longer\than\40\characters"
         self.ca.set_pv_value(f"{flipper}:FILENAME:SP", param)

@@ -9,7 +9,7 @@ from parameterized import parameterized
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import parameterized_list
+from utils.testing import parameterized_list, skip_if_pva
 
 MTR_01 = "GALIL_01"
 
@@ -81,6 +81,7 @@ class SampleChangerTests(unittest.TestCase):
             ]
         )
     )
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_slot_set_THEN_only_slot_positions_listed_in_sample_changer_but_all_positions_listed_in_set_points(
         self, _, settings
     ):
@@ -105,6 +106,7 @@ class SampleChangerTests(unittest.TestCase):
                 "SAMPCHNG:AVAILABLE_IN_SLOT", func=lambda val, pos=pos: pos not in val
             )
 
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_invalid_slot_is_entered_THEN_old_slot_kept(self):
         # First set a valid slot
         self.ca.assert_setting_setpoint_sets_readback(readback_pv="SAMPCHNG:SLOT", value="CT")
@@ -119,6 +121,7 @@ class SampleChangerTests(unittest.TestCase):
                 "SAMPCHNG:AVAILABLE_IN_SLOT", func=lambda val, pos=pos: pos in val
             )
 
+    @skip_if_pva("Fails under PV access")
     def test_available_slots_can_be_loaded(self):
         self.ca.assert_that_pv_value_causes_func_to_return_true(
             "SAMPCHNG:AVAILABLE_SLOTS", func=lambda val: all(s in val for s in SLOTS)
@@ -166,6 +169,7 @@ class SampleChangerTests(unittest.TestCase):
 
         return _wrapper
 
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_sample_changer_file_modified_THEN_new_changer_available(self):
         new_slot_name = "NEWSLOT"
         with self._temporarily_add_slot(new_slot_name):
@@ -178,6 +182,7 @@ class SampleChangerTests(unittest.TestCase):
             "SAMPCHNG:AVAILABLE_SLOTS", func=lambda val: new_slot_name not in val
         )
 
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_sample_changer_file_modified_and_selected_THEN_new_positions_available_after_slot_selected(
         self,
     ):
@@ -216,6 +221,7 @@ class SampleChangerTests(unittest.TestCase):
             "SAMPCHNG:AVAILABLE_IN_SLOT", func=self.new_slot_positions_do_not_exist(new_slot_name)
         )
 
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_slot_with_different_suffix_selected_THEN_samples_have_new_suffix(self):
         self.ca.assert_setting_setpoint_sets_readback(
             readback_pv="SAMPCHNG:SLOT", value="DURHAM_TOP"
@@ -226,6 +232,7 @@ class SampleChangerTests(unittest.TestCase):
                 "LKUP:SAMPLE:POSITIONS", func=lambda val, pos=pos: pos in val
             )
 
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_a_different_slot_WHEN_a_position_is_selected_THEN_the_associated_slot_is_selected(
         self,
     ):

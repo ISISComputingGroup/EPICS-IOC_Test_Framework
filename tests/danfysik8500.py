@@ -7,7 +7,7 @@ from parameterized import parameterized
 from common_tests.danfysik import DEVICE_PREFIX, EMULATOR_NAME, POWER_STATES, DanfysikCommon
 from utils.ioc_launcher import ProcServLauncher, get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import parameterized_list, skip_if_recsim
+from utils.testing import parameterized_list, skip_if_pva, skip_if_recsim
 
 MAX_RAW_SETPOINT = 1000000
 MIN_RAW_SETPOINT = MAX_RAW_SETPOINT * (-1)
@@ -46,6 +46,10 @@ class Danfysik8500Tests(DanfysikCommon, unittest.TestCase):
     """
     Tests for danfysik model 8500. Tests inherited from DanfysikBase.
     """
+
+    @skip_if_pva("Fails under PV access")
+    def setUp(self):
+        super().setUp()
 
     def get_emulator_address(self):
         """

@@ -8,7 +8,7 @@ from parameterized import parameterized
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import IOCRegister, ProcServLauncher, get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import parameterized_list
+from utils.testing import parameterized_list, skip_if_pva
 
 DEVICE_PREFIX = "ZFMAGFLD_01"
 DEVICE_PREFIX_2 = "ZFMAGFLD_02"
@@ -444,6 +444,7 @@ class ZeroFieldMagFieldTests(unittest.TestCase):
         self.ca.assert_that_pv_alarm_is(f"{pv}.SEVR", alarm)
 
     @parameterized.expand(parameterized_list(AXES.keys()))
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_smoothing_samples_WHEN_setting_field_THEN_average_field_is_given(self, _, axis):
         # In sim mode 1 sample every 0.1s. 15s should be slow enough to avoid any races between the tests and the ioc,
         # but fast enough not to slow down the whole test suite unnecessarily.

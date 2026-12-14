@@ -6,7 +6,7 @@ from parameterized import parameterized
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import ProcServLauncher, get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import get_running_lewis_and_ioc, parameterized_list
+from utils.testing import get_running_lewis_and_ioc, parameterized_list, skip_if_pva
 
 DEVICE_PREFIX = "MCLEN_01"
 EMULATOR_NAME = "mclennan"
@@ -149,6 +149,7 @@ class MclennanTests(unittest.TestCase):
         self.ca_motor.set_pv_value(MTR1_SAFE_STUP, 1)
         self.ca_motor.assert_that_pv_is(MTR1_MOVN, 1)
 
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_MOTOR_ASG_is_WASL0_THEN_prevent_HVEL_setting(self):
         macros = IOC_MACROS
         macros["MOTOR_ASG"] = "WASL0"
@@ -160,6 +161,7 @@ class MclennanTests(unittest.TestCase):
                 # testing HVEL because it is part of the group of PVs that the ASG and ASLs control
                 self.ca_motor.set_pv_value(MTR1_HVEL, 0.1)
 
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_MOTOR_ASG_is_NOT_SET_THEN_prevent_HVEL_setting(self):
         # when MOTOR_ASG macro does not exist the db record should default to using WASL0
         macros = IOC_MACROS

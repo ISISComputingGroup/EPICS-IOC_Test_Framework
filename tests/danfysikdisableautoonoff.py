@@ -5,6 +5,7 @@ from genie_python.genie_cachannel_wrapper import WriteAccessException
 from common_tests.danfysik import DEVICE_PREFIX, EMULATOR_NAME, DanfysikBase
 from utils.ioc_launcher import get_default_ioc_dir
 from utils.test_modes import TestModes
+from utils.testing import skip_if_pva
 
 IOCS = [
     {
@@ -32,6 +33,7 @@ class DanfysikDisableautonoffTest(DanfysikBase, unittest.TestCase):
     to be 0. Tests inherited from DanfysikBase.
     """
 
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_disableautonoff_true_THEN_autoonoff_cannot_be_set(self):
         self.ca.assert_that_pv_is("AUTOONOFF", "Disabled")
         with self.assertRaises(

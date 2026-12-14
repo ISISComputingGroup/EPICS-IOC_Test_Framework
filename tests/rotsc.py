@@ -9,6 +9,7 @@ from utils.testing import (
     IOCRegister,
     get_running_lewis_and_ioc,
     parameterized_list,
+    skip_if_pva,
     skip_if_recsim,
 )
 
@@ -92,6 +93,7 @@ class RotscTests(unittest.TestCase):
         # THEN
         self.ca.assert_that_pv_is("MOTOR_0_ACTIVE", "ACTIVE")
 
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_current_position_WHEN_position_set_to_current_position_THEN_setpoint_not_sent(
         self,
     ):

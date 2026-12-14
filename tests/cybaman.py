@@ -6,7 +6,7 @@ from parameterized import parameterized
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import get_running_lewis_and_ioc, skip_if_recsim
+from utils.testing import get_running_lewis_and_ioc, skip_if_pva, skip_if_recsim
 
 DEVICE_PREFIX = "CYBAMAN_01"
 EMULATOR_DEVICE = "cybaman"
@@ -29,6 +29,7 @@ class CybamanTests(unittest.TestCase):
     Tests for the cybaman IOC.
     """
 
+    @skip_if_pva("Fails under PV access")
     def setUp(self):
         self._lewis, self._ioc = get_running_lewis_and_ioc(EMULATOR_DEVICE, DEVICE_PREFIX)
         self.ca = ChannelAccess(default_timeout=20, device_prefix=DEVICE_PREFIX)

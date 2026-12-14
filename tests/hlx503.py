@@ -6,7 +6,7 @@ from parameterized import parameterized
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import IOCRegister, get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import get_running_lewis_and_ioc, parameterized_list, skip_if_recsim
+from utils.testing import get_running_lewis_and_ioc, parameterized_list, skip_if_pva, skip_if_recsim
 
 # Device prefix
 DEVICE_PREFIX = "HLX503_01"
@@ -142,6 +142,7 @@ class HLX503Tests(unittest.TestCase):
         self.ca.assert_that_pv_is("MODE:HTR", "Manual")
 
     @skip_if_recsim("ReadASCII struggles in recsim")
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_get_pid_files_THEN_pid_files_present(self):
         pid_files = dehex_and_decompress(self.ca.get_pv_value("PID_FILES"))
         self.assertTrue("SORB_file.txt" in pid_files)

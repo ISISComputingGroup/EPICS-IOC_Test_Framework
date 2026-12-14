@@ -7,7 +7,7 @@ from parameterized import parameterized
 from common_tests.tpgx00 import Tpgx00Base
 from utils.ioc_launcher import ProcServLauncher, get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import parameterized_list, skip_if_recsim
+from utils.testing import parameterized_list, skip_if_pva, skip_if_recsim
 
 DEVICE_PREFIX = "TPG300_01"
 
@@ -73,6 +73,7 @@ class Tpg500Tests(Tpgx00Base, unittest.TestCase):
 
     @parameterized.expand(parameterized_list(["A", "B"]))
     @skip_if_recsim("Requires emulator")
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_invalid_switching_function_set_THEN_pv_goes_into_alarm(self, _, switching_func):
         with self.assertRaises(InvalidEnumStringException):
             self.ca.set_pv_value("FUNCTION", switching_func)

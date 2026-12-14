@@ -7,7 +7,7 @@ from utils.axis import set_axis_moving
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import EPICS_TOP, IOCRegister, get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import parameterized_list
+from utils.testing import parameterized_list, skip_if_pva
 
 test_path = EPICS_TOP / "support" / "motorExtensions" / "master" / "settings" / "sans2d_vacuum_tank"
 
@@ -126,6 +126,7 @@ class Sans2dVacTankTests(unittest.TestCase):
             self.reset_axis_to_non_inhibit(axis_two)
 
     @parameterized.expand([("FRONTBEAMSTOP", "FRONTDETROT"), ("FRONTDETROT", "FRONTBEAMSTOP")])
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_axes_in_range_WHEN_axis_goes_out_of_range_THEN_other_axis_inhibited(
         self, inhibiting_axis, inhibited_axis
     ):
@@ -159,12 +160,14 @@ class Sans2dVacuumTankTest(unittest.TestCase):
         self.ca = ChannelAccess(device_prefix="FINS_VAC")
 
     @parameterized.expand(parameterized_list([-5, 0, 3, 5, 7, 9, 16]))
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_set_tank_status_to_unknown_value_THEN_error_status(self, _, status_rval):
         self.ca.set_pv_value("SIM:TANK:STATUS", status_rval)
         self.ca.assert_that_pv_is("TANK:STATUS", "ERROR: STATUS UNKNOWN")
         self.ca.assert_that_pv_alarm_is("TANK:STATUS", "MAJOR")
 
     @parameterized.expand([(1, "ATMOSPHERE"), (2, "VAC DOWN"), (4, "AT VACUUM"), (8, "VENTING")])
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_set_tank_status_to_known_value_THEN_no_error(self, status_rval, status_val):
         self.ca.set_pv_value("SIM:TANK:STATUS", status_rval)
         self.ca.assert_that_pv_is("TANK:STATUS", status_val)

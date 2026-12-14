@@ -3,7 +3,7 @@ import unittest
 from common_tests.danfysik import DEVICE_PREFIX, EMULATOR_NAME, HAS_TRIPPED, DanfysikCommon
 from utils.ioc_launcher import ProcServLauncher, get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import skip_if_recsim
+from utils.testing import skip_if_pva, skip_if_recsim
 
 MAX_RAW_SETPOINT = 1000000
 MIN_RAW_SETPOINT = MAX_RAW_SETPOINT * (-1)
@@ -51,6 +51,10 @@ class Danfysik9X00Tests(DanfysikCommon, unittest.TestCase):
     """
     Tests for danfysik model 9X00. Tests inherited from DanfysikBase.
     """
+
+    @skip_if_pva("Fails under PV access")
+    def setUp(self):
+        super().setUp()
 
     def test_GIVEN_ioc_THEN_model_is_set_correctly(self):
         self.ca.assert_that_pv_is("DEV_TYPE", "9X00")

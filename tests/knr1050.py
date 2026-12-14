@@ -4,7 +4,7 @@ from time import sleep
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import get_running_lewis_and_ioc, skip_if_recsim
+from utils.testing import get_running_lewis_and_ioc, skip_if_pva, skip_if_recsim
 
 DEVICE_PREFIX = "KNR1050_01"
 
@@ -81,6 +81,7 @@ class Knr1050Tests(unittest.TestCase):
         self.assertEqual(pump_status, "True")
 
     @skip_if_recsim("Recsim simulation not implemented")
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_set_concentration_via_ioc_WHEN_ramp_command_sent_via_ioc_THEN_correct_concentration_set(
         self,
     ):

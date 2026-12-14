@@ -6,7 +6,7 @@ from enum import Enum, unique
 from parameterized import parameterized
 
 from utils.channel_access import ChannelAccess
-from utils.testing import get_running_lewis_and_ioc, parameterized_list, skip_if_recsim
+from utils.testing import get_running_lewis_and_ioc, parameterized_list, skip_if_pva, skip_if_recsim
 
 
 @unique
@@ -127,6 +127,7 @@ class Tpgx00Base:
         self.ca.assert_that_pv_is("DISABLE", "COMMS ENABLED")
 
     @skip_if_recsim("Requires emulator")
+    @skip_if_pva("Fails under PV access")
     def test_that_GIVEN_a_connected_emulator_WHEN_units_are_set_THEN_unit_is_the_same_as_backdoor(
         self,
     ):

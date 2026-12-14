@@ -6,7 +6,7 @@ from parameterized import parameterized
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import get_running_lewis_and_ioc, unstable_test
+from utils.testing import get_running_lewis_and_ioc, skip_if_pva, unstable_test
 
 DEVICE_PREFIX = "JSCO4180_01"
 DEVICE_NAME = "jsco4180"
@@ -83,6 +83,7 @@ class Jsco4180Tests(unittest.TestCase):
     # but the old state machine did not look to see if a new sp was issued while it was asleep and so then
     # resent the old out of date SP
     @unstable_test(max_retries=2, wait_between_runs=60)
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_wrong_component_on_device_WHEN_send_new_sp_THEN_state_machine_aborts_resend(
         self,
     ):

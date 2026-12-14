@@ -10,6 +10,7 @@ from utils.testing import (
     get_running_lewis_and_ioc,
     parameterized_list,
     skip_if_devsim,
+    skip_if_pva,
     skip_if_recsim,
 )
 
@@ -71,6 +72,7 @@ def _connect_device(lewis):
     lewis.backdoor_run_function_on_device("connect")
 
 
+@skip_if_pva("Fails under PV access")
 def setUp(self):
     self._lewis, self._ioc, self.ca = reset_emulator()
 

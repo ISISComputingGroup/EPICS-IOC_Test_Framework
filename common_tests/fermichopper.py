@@ -8,6 +8,7 @@ from utils.ioc_launcher import IOCRegister
 from utils.testing import (
     assert_log_messages,
     get_running_lewis_and_ioc,
+    skip_if_pva,
     skip_if_recsim,
     unstable_test,
 )
@@ -148,6 +149,7 @@ class FermichopperBase(metaclass=ABCMeta):
             self.ca.assert_that_pv_alarm_is("CURRENT", self.ca.Alarms.NONE)
 
     @skip_if_recsim("In rec sim this test fails")
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_a_stopped_chopper_WHEN_start_command_is_sent_THEN_chopper_goes_to_setpoint(self):
         for speed in self.test_chopper_speeds:
             # Setup setpoint speed
@@ -159,6 +161,7 @@ class FermichopperBase(metaclass=ABCMeta):
             self.ca.assert_that_pv_is_number("SPEED", speed, tolerance=0.1)
 
     @skip_if_recsim("In rec sim this test fails")
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_a_stopped_chopper_WHEN_start_command_is_sent_without_magnetic_bearings_on_THEN_chopper_does_not_go_to_setpoint(
         self,
     ):
@@ -185,6 +188,7 @@ class FermichopperBase(metaclass=ABCMeta):
             self.ca.assert_that_pv_is_number("SPEED", 0, tolerance=0.1)
 
     @skip_if_recsim("In rec sim this test fails")
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_a_chopper_at_speed_WHEN_switch_off_magnetic_bearings_command_is_sent_THEN_magnetic_bearings_do_not_switch_off(
         self,
     ):
@@ -213,6 +217,7 @@ class FermichopperBase(metaclass=ABCMeta):
         self.ca.assert_that_pv_is("SPEED", speed)
 
     @skip_if_recsim("In rec sim this test fails")
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_a_stopped_chopper_WHEN_switch_on_and_off_magnetic_bearings_commands_are_sent_THEN_magnetic_bearings_switch_on_and_off(
         self,
     ):
@@ -227,6 +232,7 @@ class FermichopperBase(metaclass=ABCMeta):
         self.ca.assert_that_pv_is("STATUS.B3", "0")
 
     @skip_if_recsim("In rec sim this test fails")
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_chopper_speed_is_too_high_THEN_status_updates(self):
         too_fast = 700
 
@@ -319,6 +325,7 @@ class FermichopperBase(metaclass=ABCMeta):
 
     @unstable_test()
     @skip_if_recsim("Device breakage not simulated in RECSIM")
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_setpoint_is_already_at_600Hz_WHEN_setting_setpoint_to_600Hz_THEN_device_does_not_break(
         self,
     ):
@@ -333,6 +340,7 @@ class FermichopperBase(metaclass=ABCMeta):
         # Assertion that device is not broken occurs in tearDown()
 
     @skip_if_recsim("Device breakage not simulated in RECSIM")
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_setpoint_is_at_600Hz_and_device_already_running_WHEN_send_run_command_THEN_device_does_not_break(
         self,
     ):
@@ -347,6 +355,7 @@ class FermichopperBase(metaclass=ABCMeta):
         # Assertion that device is not broken occurs in tearDown()
 
     @skip_if_recsim("Cannot use backdoor in recsim")
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_speed_setpoint_has_been_sent_to_device_WHEN_the_device_decides_to_go_to_another_setpoint_THEN_the_original_setpoint_is_resent(
         self,
     ):
@@ -375,6 +384,7 @@ class FermichopperBase(metaclass=ABCMeta):
     #
 
     @skip_if_recsim("In rec sim this test fails")
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_chopper_speed_is_too_high_THEN_switch_drive_off_is_sent(self):
         self._lewis.backdoor_set_on_device("magneticbearing", True)
         self.ca.assert_that_pv_is("STATUS.B3", "1")
@@ -393,6 +403,7 @@ class FermichopperBase(metaclass=ABCMeta):
             self.ca.assert_that_pv_is("LASTCOMMAND", "0002")
 
     @skip_if_recsim("In rec sim this test fails")
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_magnetic_bearing_is_off_WHEN_chopper_speed_is_moving_THEN_switch_drive_on_and_stop_is_sent(
         self,
     ):

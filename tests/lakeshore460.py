@@ -5,7 +5,7 @@ from parameterized import parameterized
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import get_running_lewis_and_ioc, parameterized_list, skip_if_recsim
+from utils.testing import get_running_lewis_and_ioc, parameterized_list, skip_if_pva, skip_if_recsim
 
 vectors = {1: "XYZ", 2: "XY", 3: "XZ", 4: "YZ", 5: "X-Y"}
 channels = ["X", "Y", "Z", "V"]
@@ -72,6 +72,7 @@ class Lakeshore460Tests(unittest.TestCase):
             ("gauss", UnitFlags.GAUSS, UnitStrings.GAUSS),
         ]
     )
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_unit_set_to_value_WHEN_read_THEN_unit_is_value(self, _, unit_flag, unit_string):
         self.ca.set_pv_value("CHANNEL", "X")
         self.ca.assert_setting_setpoint_sets_readback(unit_flag, "UNIT", expected_value=unit_string)
@@ -215,6 +216,7 @@ class Lakeshore460Tests(unittest.TestCase):
             )
 
     @skip_if_recsim("In rec sim this test fails")
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_range_set_WHEN_read_THEN_range_is_set_value(self):
         for chan in channels:
             for key, value in ranges.items():

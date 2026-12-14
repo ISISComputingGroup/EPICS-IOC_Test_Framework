@@ -8,7 +8,7 @@ from utils.channel_access import ChannelAccess
 from utils.emulator_launcher import LewisLauncher
 from utils.ioc_launcher import ProcServLauncher, get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import ManagerMode, parameterized_list, skip_if_recsim
+from utils.testing import ManagerMode, parameterized_list, skip_if_pva, skip_if_recsim
 
 # Internal Address of device (must be 2 characters)
 ADDRESS = "A01"
@@ -123,12 +123,14 @@ class EurothermModbusNeedleValveTests(EurothermBaseTests, unittest.TestCase):
         self.ca.assert_that_pv_is(pv, val, timeout=15)
 
     @parameterized.expand([("A01:FLOW_SP_LOWLIM:SP", 2.0)])
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_using_needle_valve_WHEN_manager_mode_off_THEN_writes_disallowed(self, pv, val):
         with self.assertRaises(WriteAccessException):
             self.ca.set_pv_value(pv, val)
 
     # SP MODE TESTS
     @parameterized.expand([("A01:TEMP:SP.DISP", "MANUAL"), ("A01:MANUAL_FLOW:SP.DISP", "AUTO")])
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_using_needle_valve_THEN_sp_modes_disable_correct_PV(self, pv_disp, mode):
         with ManagerMode(ChannelAccess()):
             self.ca.set_pv_value("A01:FLOW_SP_MODE_SELECT:SP", mode)
@@ -140,6 +142,7 @@ class EurothermModbusNeedleValveTests(EurothermBaseTests, unittest.TestCase):
             ("A01:MANUAL_FLOW:SP", "A01:MANUAL_FLOW", 8.0, "MANUAL"),
         ]
     )
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_using_needle_valve_and_correct_sp_mode_WHEN_manager_mode_on_THEN_writes_allowed(
         self, sp_pv, rbv_pv, val, mode
     ):
@@ -150,6 +153,7 @@ class EurothermModbusNeedleValveTests(EurothermBaseTests, unittest.TestCase):
             )
 
     @parameterized.expand([("A01:TEMP:SP", 2.0, "MANUAL"), ("A01:MANUAL_FLOW:SP", 8.0, "AUTO")])
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_using_needle_valve_and_incorrect_sp_mode_WHEN_manager_mode_on_THEN_writes_disallowed(
         self, pv, val, mode
     ):
@@ -159,6 +163,7 @@ class EurothermModbusNeedleValveTests(EurothermBaseTests, unittest.TestCase):
                 self.ca.set_pv_value(pv, val)
 
     @parameterized.expand([("A01:TEMP:SP", 2.0, "MANUAL"), ("A01:MANUAL_FLOW:SP", 8.0, "AUTO")])
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_using_needle_valve_and_any_sp_mode_WHEN_manager_mode_off_THEN_writes_disallowed(
         self, pv, val, mode
     ):

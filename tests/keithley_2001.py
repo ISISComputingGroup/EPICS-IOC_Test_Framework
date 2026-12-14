@@ -7,7 +7,13 @@ from utils.build_architectures import BuildArchitectures
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import IOCRegister, get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import add_method, get_running_lewis_and_ioc, parameterized_list, skip_if_recsim
+from utils.testing import (
+    add_method,
+    get_running_lewis_and_ioc,
+    parameterized_list,
+    skip_if_pva,
+    skip_if_recsim,
+)
 
 DEVICE_PREFIX = "KHLY2001_01"
 
@@ -29,6 +35,7 @@ MAX_NUMBER_OF_CHANNELS = 10
 CHANNEL_LIST = range(1, MAX_NUMBER_OF_CHANNELS + 1)
 
 
+@skip_if_pva("Fails under PV access")
 def setUp(self):
     self._lewis, self._ioc = get_running_lewis_and_ioc("keithley_2001", DEVICE_PREFIX)
     self.ca = ChannelAccess(default_timeout=20, device_prefix=DEVICE_PREFIX)

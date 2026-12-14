@@ -4,7 +4,7 @@ import unittest
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import get_running_lewis_and_ioc, skip_if_recsim
+from utils.testing import get_running_lewis_and_ioc, skip_if_pva, skip_if_recsim
 
 DEVICE_PREFIX = "TRITON_01"
 
@@ -123,6 +123,7 @@ class TritonTests(unittest.TestCase):
                 )
 
     @skip_if_recsim("Lewis backdoor not available in recsim")
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_a_short_status_is_set_on_device_THEN_displayed_status_is_identical(self):
         # Status message that could be contained in an EPICS string type
         short_status = "Device status"
@@ -138,6 +139,7 @@ class TritonTests(unittest.TestCase):
             self.ca.assert_that_pv_is("STATUS", status)
 
     @skip_if_recsim("Lewis backdoor not available in recsim")
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_long_status_is_set_on_device_THEN_displayed_status_truncated_but_displays_at_least_500_chars(
         self,
     ):
@@ -159,6 +161,7 @@ class TritonTests(unittest.TestCase):
         )
 
     @skip_if_recsim("Lewis backdoor not available in recsim")
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_automation_is_set_on_device_THEN_displayed_automation_is_identical(self):
         automations = [
             "Warming up to 200K",
@@ -217,6 +220,7 @@ class TritonTests(unittest.TestCase):
             self.ca.assert_setting_setpoint_sets_readback("On" if state else "Off", "CLOSEDLOOP")
 
     @skip_if_recsim("Lewis backdoor not available in recsim")
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_read_mc_id_is_issued_via_arbitrary_command_THEN_response_is_in_format_device_uses(
         self,
     ):

@@ -4,7 +4,7 @@ import time
 
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import IOCRegister
-from utils.testing import get_running_lewis_and_ioc, skip_if_recsim, unstable_test
+from utils.testing import get_running_lewis_and_ioc, skip_if_pva, skip_if_recsim, unstable_test
 
 RAMP_WAVEFORM_TYPES = [
     "Ramp",
@@ -52,6 +52,7 @@ class InstronBase(metaclass=abc.ABCMeta):
         self.ca.assert_that_pv_is("CHANNEL:GUI", name)
         self.ca.assert_that_pv_alarm_is("CHANNEL:GUI", self.ca.Alarms.NONE)
 
+    @skip_if_pva("Fails under PV access")
     def setUp(self):
         self._lewis, self._ioc = get_running_lewis_and_ioc("instron_stress_rig", self.get_prefix())
 

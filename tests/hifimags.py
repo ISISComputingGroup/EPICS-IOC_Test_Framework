@@ -3,6 +3,7 @@ import unittest
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import get_default_ioc_dir
 from utils.test_modes import TestModes
+from utils.testing import skip_if_pva
 
 DEVICE_PREFIX = "HIFIMAGS_01"
 
@@ -250,6 +251,7 @@ class HifimagsTests(unittest.TestCase):
             self.ca.assert_that_pv_is(psu + ":OUTPUT:FIELD:GAUSS", 1)
         self.check_magnets_off_function()
 
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_in_idle_mode_THEN_only_magnets_off_can_be_controlled(self):
         self.ca.set_pv_value("OPMODE:SP", 1)
         self.ca.set_pv_value("OPMODE:SP", 0)

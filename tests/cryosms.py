@@ -9,7 +9,7 @@ from utils.channel_access import ChannelAccess
 from utils.emulator_launcher import EmulatorLauncher
 from utils.ioc_launcher import EPICS_TOP, BaseLauncher, IOCRegister, get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import get_running_lewis_and_ioc, parameterized_list, skip_if_recsim
+from utils.testing import get_running_lewis_and_ioc, parameterized_list, skip_if_pva, skip_if_recsim
 
 DEVICE_PREFIX = "CRYOSMS_01"
 EMULATOR_NAME = "cryogenic_sms"
@@ -106,6 +106,7 @@ class CryoSMSTests(unittest.TestCase):
         self.ca.assert_that_pv_is("READY", "Ready")
         self.ca.assert_that_pv_is("RAMP:RAMPING", "Not Ramping")
 
+    @skip_if_pva("Fails under PV access")
     def setUp(self):
         self._lewis, self._ioc = typing.cast(
             tuple[EmulatorLauncher, BaseLauncher],

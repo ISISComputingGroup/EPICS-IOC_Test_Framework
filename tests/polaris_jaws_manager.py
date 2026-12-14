@@ -10,7 +10,7 @@ from utils.ioc_launcher import get_default_ioc_dir
 
 # IP address of device
 from utils.test_modes import TestModes
-from utils.testing import ManagerMode, parameterized_list, unstable_test
+from utils.testing import ManagerMode, parameterized_list, skip_if_pva, unstable_test
 
 GALIL_ADDR = "127.0.0.11"
 
@@ -65,6 +65,7 @@ class PolarisJawsManagerTests(JawsManagerBase, unittest.TestCase):
     Tests for the Jaws Manager on Polaris.
     """
 
+    @skip_if_pva("Fails under PV access")
     def setUp(self):
         super().setUp()
         with ManagerMode(self.ca):

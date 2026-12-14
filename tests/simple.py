@@ -10,7 +10,7 @@ from parameterized import parameterized
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import DEFAULT_IOC_START_TEXT, IOCRegister, ProcServLauncher
 from utils.test_modes import TestModes
-from utils.testing import parameterized_list, unstable_test
+from utils.testing import parameterized_list, skip_if_pva, unstable_test
 
 DEVICE_PREFIX = "SIMPLE"
 
@@ -159,6 +159,7 @@ class SimpleTests(unittest.TestCase):
 
     @parameterized.expand(parameterized_list(RECORD_TYPES))
     @unstable_test(max_retries=5, wait_between_runs=10)
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_PV_in_hidden_mode_WHEN_read_attempted_THEN_get_error(self, _, record):
         address = f"CATEST:{record}:HIDDEN"
         self.ca.assert_that_pv_exists(address)

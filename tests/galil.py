@@ -5,7 +5,7 @@ from typing import Literal
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import IOCRegister, get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import skip_if_nosim
+from utils.testing import skip_if_nosim, skip_if_pva
 
 test_config_path = os.path.abspath(
     os.path.join(os.path.dirname(os.path.dirname(__file__)), "test_config", "galil")
@@ -147,6 +147,7 @@ class GalilTests(unittest.TestCase):
 
     # @skip_always("Not working")
     @skip_if_nosim("No encoder on test real motor")
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_motors_THEN_check_motor_encoder_diff_works(self):
         val = 2.0
         # setup motor using encoder

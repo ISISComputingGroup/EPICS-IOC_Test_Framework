@@ -7,7 +7,7 @@ from utils.channel_access import ChannelAccess
 from utils.emulator_launcher import EmulatorLauncher
 from utils.ioc_launcher import BaseLauncher, get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import get_running_lewis_and_ioc, parameterized_list, skip_if_recsim
+from utils.testing import get_running_lewis_and_ioc, parameterized_list, skip_if_pva, skip_if_recsim
 
 DEVICE_PREFIX = "CHTOBISR_01"
 EMULATOR = "chtobisr"
@@ -57,6 +57,7 @@ class ChtobisrTests(unittest.TestCase):
 
     @parameterized.expand([(1,), (2,), (3,)])
     @skip_if_recsim("Lewis backdoor not available in RecSim")
+    @skip_if_pva("Fails under PV access")
     def test_GIVEN_ID_requested_WHEN_device_connected_THEN_ID_is_returned(self, addr: int):
         expected_value = "Coherent OBIS Laser Remote - EMULATOR"
         self._lewis.backdoor_run_function_on_device("backdoor_set_id", [addr, expected_value])

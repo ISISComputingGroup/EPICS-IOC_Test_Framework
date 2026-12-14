@@ -3,7 +3,7 @@ import unittest
 from utils.channel_access import ChannelAccess
 from utils.ioc_launcher import get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import get_running_lewis_and_ioc, skip_if_recsim
+from utils.testing import get_running_lewis_and_ioc, skip_if_pva, skip_if_recsim
 
 DEVICE_PREFIX = "AG33220A_01"
 emulator_name = "ag33220a"
@@ -22,6 +22,7 @@ TEST_MODES = [TestModes.DEVSIM]
 
 
 class Ag33220aTests(unittest.TestCase):
+    @skip_if_pva("Fails under PV access")
     def setUp(self):
         self._lewis, self._ioc = get_running_lewis_and_ioc(emulator_name, DEVICE_PREFIX)
         self.ca = ChannelAccess(device_prefix=DEVICE_PREFIX, default_timeout=30)

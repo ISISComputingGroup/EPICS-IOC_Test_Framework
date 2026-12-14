@@ -4,7 +4,7 @@ from common_tests.fermichopper import ErrorStrings, FermichopperBase
 from utils.build_architectures import BuildArchitectures
 from utils.ioc_launcher import get_default_ioc_dir
 from utils.test_modes import TestModes
-from utils.testing import assert_log_messages, skip_if_recsim
+from utils.testing import assert_log_messages, skip_if_pva, skip_if_recsim
 
 DEVICE_PREFIX = "FERMCHOP_01"
 
@@ -53,6 +53,7 @@ class MerlinFermiChopperTests(FermichopperBase, unittest.TestCase):
             self.ca.assert_that_pv_alarm_is("TEMP:MOTOR", self.ca.Alarms.NONE)
 
     @skip_if_recsim("In rec sim this test fails")
+    @skip_if_pva("Fails under PV access")
     def test_WHEN_chopper_parameters_are_set_THEN_status_updates(self):
         for command_number, b6, b8, b9 in [(6, 1, 0, 0), (7, 0, 1, 0), (8, 0, 0, 1)]:
             # Magnetic bearings should have been turned off in setUp

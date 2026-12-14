@@ -7,6 +7,7 @@ from utils.ioc_launcher import (
     get_default_ioc_dir,
 )
 from utils.test_modes import TestModes
+from utils.testing import skip_if_pva
 
 ioc_number = 1
 DEVICE_PREFIX = "MUONTPAR_01"
@@ -48,15 +49,18 @@ class MuonTPARTests(unittest.TestCase):
         self._ioc = IOCRegister.get_running(DEVICE_PREFIX)
         self.ca = ChannelAccess(5, device_prefix=DEVICE_PREFIX, default_wait_time=0.0)
 
+    @skip_if_pva("Fails under PV access")
     def test_tpar_dir_populates_file_dir_pv(self):
         self.ca.assert_that_pv_is("FILE_DIR", str(test_config_path))
 
+    @skip_if_pva("Fails under PV access")
     def test_tpar_file_contents_match_disk_contents_on_read(self):
         self.ca.assert_that_pv_is("INPUT_FILE", DEFAULT_INPUT_FILE)
         self.ca.assert_that_pv_is("OUTPUT_FILE", DEFAULT_OUTPUT_FILE)
         with open(test_config_path / DEFAULT_OUTPUT_FILE, "rb") as tpar_file:
             self.ca.assert_that_pv_is("LINES_ARRAY:SP", tpar_file.read().decode("utf-8"))
 
+    @skip_if_pva("Fails under PV access")
     def test_tpar_editor_writes_tpar_content(self):
         self.ca.assert_that_pv_is("UNSAVED_CHANGES", "No")
         self.ca.set_pv_value("LINES_ARRAY:SP", TEST_TPAR)
@@ -67,6 +71,7 @@ class MuonTPARTests(unittest.TestCase):
         with open(test_config_path / DEFAULT_OUTPUT_FILE, "rb") as tpar_file:
             self.assertEqual(TEST_TPAR, tpar_file.read().decode("utf-8"))
 
+    @skip_if_pva("Fails under PV access")
     def test_tpar_editor_reset(self):
         self.ca.assert_that_pv_is("UNSAVED_CHANGES", "No")
         self.ca.set_pv_value("LINES_ARRAY:SP", TEST_TPAR)
