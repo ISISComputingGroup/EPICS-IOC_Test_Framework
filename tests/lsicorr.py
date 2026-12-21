@@ -225,7 +225,7 @@ class LSITests(unittest.TestCase):
         # Scale minimum time lag from nanoseconds to seconds before comparison with test data
         min_time_lag_seconds = min_time_lag / 1e9
         test_data = np.delete(test_data, np.argwhere(test_data < min_time_lag_seconds))
-        test_data.resize(array_size)
+        test_data = np.resize(test_data, array_size)
 
         self.ca.assert_that_pv_value_causes_func_to_return_true(
             pv,
